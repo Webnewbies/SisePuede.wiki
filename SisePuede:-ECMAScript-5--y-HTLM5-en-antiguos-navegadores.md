@@ -282,7 +282,7 @@ El resto; todo OK.
 1. Sugiero y enfatizo, **usar ECMAScript 5+ y HTML5+ para proyectos Web públicos; usando alguna Biblioteca como Zepto**, para que así tener soporte en todos los navegadores; desde los más antiguos.
 2. Pero sería mejor, <mark>**Vanilla JS**</mark> con `ESMACScript 6 y HTML5.1`. **Recomiendo 100%** para proyectos Web de uso en Intranets.
 3. Aunque para Internet, añadiendo polyfills [es6-shim](https://github.com/es-shims/es6-shim) y si quieres también [system JS](https://github.com/systemjs/systemjs) al final de la etiqueta `HEAD`, según nuestros ejemplos de archivos; Con esos ya puedes programar bajo el estándar **ECMAScript 6 con estilo Vanilla JS**.
-4. <a name="#wciu"></a>Si se desea programar con ECMAScript 5+ y con características mínimas de HTML5, SUGIERO la solución `WhatCanIuse` publicado al principio de este documento; anteponiendo dentro de las etiquetas `HEAD` un [Servicio de Polyfill](https://cdn.polyfill.io/v2/docs/examples).
+4. <a name="#wciu"></a>Si se desea programar con ECMAScript 5+ y con características mínimas de HTML5, SUGIERO la solución `WhatCanIuse` [publicado al inicio de este proyecto](https://github.com/Webnewbies/SisePuede); anteponiendo dentro de las etiquetas `HEAD` un [Servicio de Polyfill](https://cdn.polyfill.io/v2/docs/examples).
 
 ```js
 <script src="https://cdn.polyfill.io/v2/polyfill.min.js"></script>
