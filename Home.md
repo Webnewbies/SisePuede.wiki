@@ -19,7 +19,7 @@ OK. Para hacer fácil la tarea, mencionaré las herramientas que usaré:
 
 * OS: Mac OS X El Capitán v10.11.1
 * Virtuals: VMware
-* Browsers: Opera v[9, 35], Firefox v[4.0.1, 15, 43], Chrome v[48], Safari v[9.0.1], IE v[6,7] en XP SP3, IE v[11] y EDGE 12 en Windows 10 HE
+* Browsers: Opera v[9, 9.50, 10.00, 11.50, 35], Firefox v[3.0, 3.5, 15, 43], Chrome v[48], Safari v[9.0.1], IE v[6,7,8] en XP SP3, IE v[11] y EDGE 12 en Windows 10 HE
 * Editors: Sublime Text 3 y MacDown 0.5.5
 * Dispositivos Móviles: BB Curve con bb5 y bb6, iPhone4-6 con ios9, Mobile. 
 
@@ -34,14 +34,14 @@ Lo básico para hacer nuestro menú, es tener a la mano:
 
 ### Ir de Compras
 
-Ahora me toca ir al mercado. En [HTML5 Polyfill](http://html5polyfills.com) me encontré con muchas cosas interesantes, como también en [HTML5 Cross Browser Polyfills](https://github.com/Modernizr/Modernizr/wiki/HTML5-Cross-browser-Polyfills). Pero probando y probando; elegí las que me han funcionado, entre los descartados son: ES5: [es5-shim v4.5.2](https://github.com/es-shims/es5-shim), selector: [Zest](https://github.com/chjj/zest) muy bueno por cierto, Legacy HTML5: [HTML5 shiv](https://github.com/aFarkas/html5shiv) y DOM4: [DOM4](https://github.com/WebReflection/dom4).
+Ahora me toca ir al mercado. En [HTML5 Polyfill](http://html5polyfills.com) me encontré con muchas cosas interesantes, como también en [HTML5 Cross Browser Polyfills](https://github.com/Modernizr/Modernizr/wiki/HTML5-Cross-browser-Polyfills). Pero probando y probando; elegí las que me han funcionado, entre los descartados son: selector: [Zest](https://github.com/chjj/zest) muy bueno por cierto, Legacy HTML5: [HTML5 shiv](https://github.com/aFarkas/html5shiv) y DOM4: [DOM4](https://github.com/WebReflection/dom4).
 
 Y lo que compré, fueron:
 
 
 * `HTML5 Fix`: [Hagenburger](http://www.hagenburger.net/BLOG/Simple-HTML5-Fix-for-IE.html)
 * `DOM4`: [CSS_Selector_Engine](https://github.com/termi/CSS_selector_engine)
-* `Polifyll para ES5+`: [ES5-DOM-Shim](https://github.com/termi/ES5-DOM-SHIM)
+* `Polifyll para ES5+`: [es5-shim v4.5.2](https://github.com/es-shims/es5-shim)
 * `Bibliotecas`: [Zepto](http://zeptojs.com), [jQuery](http://jquery.com/), [MooTools](http://mootools.net), y [Otros](https://cdnjs.com/libraries) por probar.
 
 
@@ -64,7 +64,6 @@ Crear una estructura básica de archivos para un sitio Web:
 	│───5.html
 	│───5.xhtml
 	│───li5.html
-	│───a.ielt.htc
 	│───index.html
 	│───plainjs.html
 	└───[css]
@@ -78,14 +77,17 @@ Crear una estructura básica de archivos para un sitio Web:
     └───[vendor]
    		├───zepto.js
    		├───jquery.js
+   		├───modernirz.js
     	├───modernirz.js
     	└───[lecagy]
-   			├───a.js
-    		├───a.ie8.js
-    		├───a.ielt8.js
+    		├───classList.js
+    		├───es5-shim.min.js
+    		├───es5-sham.min.js
     		├───getComputedStyle.js	
     		├───CSS_selector_engine.js
-    		├───xhtml-document-write.js	
+    		├───xhtml-document-write.js
+                ├───CSS_selector_engine.ielt8.js
+	
     
 ##### .. del documento HTML5
 
@@ -242,22 +244,12 @@ Se cambió por :
 if(onlyOne && isLastRule && selElements && selElements.length)
 ```
 
-* Como también en `ES6/DOM4 v0.8.8` a.js, la línea #126, con Firefox < 4.1
-
-```
-var __GCC__DOM_API_POLYFILL__REVERSE_POLYFILL__AUTO_INIT__ = true;
-
-Se cambió por:
-
-var __GCC__DOM_API_POLYFILL__REVERSE_POLYFILL__AUTO_INIT__ = false;
-```
-
 El resto; todo OK.
 
 ##Conclusiones
 
 1. Usando polyfill; `Zepto` ha sido más efectivo en todo sentido comparado con `jQuery`. Se pueden seguir agregando más polyfills a medida se exija, previamente probando su estabilidad y funcionamiento; ya que se puede tener problemas de compatibilidad con los polyfills usados aquí.
-2. No todas las bibliotecas funcionan efectivamente debido a la diversidad de navegadores existentes en el medio. Me refiero que, a más antiguo es el navegador; más obstáculos tendremos. En funcionalidades como <em>Ajax, Effects y algunos otros eventos</em>.
+2. No todas las bibliotecas funcionan efectivamente debido a la diversidad de navegadores existentes en el medio. Me refiero a que, a más antiguo es el navegador; más obstáculos tendremos. En funcionalidades como <em>Ajax, Effects y algunos otros eventos</em>.
 3. En la mayoría de antiguos navegadores, un mínimo error de programación detectado en algún archivo.js; genera un de tipo "`Type_Error`", no pudiendo tener una apreciable experiencia. Hay que aprender a programar bien.
 4. Es perder el tiempo con `IE < 10`, pero al menos hay que hacerlo bien para `IE8+`
 5. `ECMAScript 6` aún está a medio camino de integrarse en todos los navegadores. Aunque Opera y Chrome están al 91% de su desarrollo, mientras que para móviles al 50%. Mejor aprendamos a programar BIÉN con `ES5` y luego pasar a `ES6`.
@@ -265,8 +257,8 @@ El resto; todo OK.
 ##<a name="#es6"></a>Recomendaciones
 
 1. Sugiero y enfatizo, **usar ECMAScript 5+ y HTML5+ para proyectos Web públicos; usando alguna Biblioteca como Zepto**, para que así tener soporte en todos los navegadores; desde los más antiguos.
-2. Pero sería mejor, <mark>**Vanilla JS**</mark> con `ESMACScript 6 y HTML5.1`. **Recomiendo 100%** para proyectos Web de uso en Intranets.
-3. Aunque para Internet, añadiendo polyfills [es6-shim](https://github.com/es-shims/es6-shim) y si quieres también [system JS](https://github.com/systemjs/systemjs) al final de la etiqueta `HEAD`, según nuestros ejemplos de archivos; Con esos ya puedes programar bajo el estándar **ECMAScript 6 con estilo Vanilla JS**.
+2. Pero MUCHO mejor, <mark>**Vanilla JS**</mark> con `ESMACScript 6 y HTML5.1`. **Recomiendo 100%** para proyectos Web de uso en Intranets.
+3. Aunque para la Internet, añadiendo polyfills [es6-shim](https://github.com/es-shims/es6-shim) y si quieres también [system JS](https://github.com/systemjs/systemjs) al final de la etiqueta `HEAD`, según nuestros ejemplos de archivos; Con esos ya puedes programar bajo el estándar **ECMAScript 6 con Vanilla JS**.
 4. <a name="#wciu"></a>Si se desea programar con ECMAScript 5+ y con características mínimas de HTML5, SUGIERO la solución `WhatCanIuse` [publicado al inicio de este proyecto](https://github.com/Webnewbies/SisePuede); anteponiendo dentro de las etiquetas `HEAD` un [Servicio de Polyfill](https://cdn.polyfill.io/v2/docs/examples).
 
 ```js
